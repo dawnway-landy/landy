@@ -18,6 +18,13 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
     title: 'Landy - AI Landing Page Builder',
     description: 'Create professional landing pages in minutes with AI',
+    icons: {
+        icon: [
+            { url: '/favicon.ico?v=20260326', type: 'image/x-icon' },
+        ],
+        shortcut: '/favicon.ico?v=20260326',
+        apple: '/images/Dawnway_Symbol.png?v=20260326',
+    },
 };
 
 export default function RootLayout({
