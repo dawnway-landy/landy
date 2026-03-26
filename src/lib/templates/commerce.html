@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>프리미엄 뷰티 스토어</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Noto+Sans+KR:wght@300;400;700&display=swap');
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+    </style>
+</head>
+
+<body class="bg-[#faf9f6] text-gray-800 antialiased overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full z-50 bg-[#faf9f6]/90 backdrop-blur-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="text-3xl font-serif text-[#4a3f35] font-bold tracking-widest uppercase editable-text"
+                data-editable="text">Aura</div>
+            <a href="#buy"
+                class="bg-[#4a3f35] text-white px-6 py-2 uppercase text-sm font-bold tracking-widest hover:bg-[#342c25] transition-colors border border-[#4a3f35] editable-text"
+                data-editable="text">구매하기</a>
+        </div>
+    </header>
+
+    <!-- Hero Product Banner -->
+    <section class="h-screen flex items-center justify-center pt-20 px-6 parallax"
+        style="background-image: linear-gradient(rgba(250, 249, 246, 0.4), rgba(250, 249, 246, 0.9)), url('https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&q=80&w=2000');">
+        <div class="text-center max-w-3xl mx-auto mt-20">
+            <span class="block text-sm uppercase tracking-[0.3em] text-[#8c7a6b] mb-4 font-bold editable-text"
+                data-editable="text">2026 Collection</span>
+            <h1 class="text-5xl md:text-7xl font-serif text-[#4a3f35] leading-tight mb-8 editable-text"
+                data-editable="text">리미티드 에디션<br>에센셜 앰플</h1>
+            <p class="text-lg md:text-xl text-gray-600 mb-12 font-light leading-relaxed editable-text"
+                data-editable="text">자연에서 추출한 순수한 원료로 피부 본연의 빛을 깨우는 단 하나의 뷰티 솔루션을 경험하세요.</p>
+            <a href="#buy"
+                class="inline-block bg-[#4a3f35] text-white px-10 py-5 uppercase text-sm font-bold tracking-[0.2em] hover:bg-[#342c25] transition-all transform hover:scale-105 editable-text"
+                data-editable="text">지금 장바구니 담기 — ₩59,000</a>
+        </div>
+    </section>
+
+    <!-- Details/Features (Image + Text) -->
+    <section class="py-32 px-6">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-20 items-center">
+            <div class="order-2 md:order-1">
+                <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=800"
+                    alt="Product Demo"
+                    class="w-full h-auto shadow-2xl skew-y-2 transform hover:skew-y-0 transition-transform duration-700">
+            </div>
+            <div class="order-1 md:order-2 space-y-8">
+                <div class="w-12 h-1 bg-[#8c7a6b] mb-8"></div>
+                <h2 class="text-4xl font-serif text-[#4a3f35] editable-text" data-editable="text">거짓 없는 성분,<br>드라마틱한 변화
+                </h2>
+                <p class="text-gray-600 leading-relaxed font-light text-lg editable-text" data-editable="text">오일프리 수분
+                    포뮬러가 끈적임 없이 피부 깊숙이 스며듭니다. 바르는 순간 느껴지는 쿨링감이 외부 자극으로 지친 피부를 즉각적으로 진정시켜줍니다.</p>
+
+                <ul class="space-y-4 pt-6 mt-6 border-t border-gray-200 text-[#4a3f35]">
+                    <li class="flex items-center gap-4">
+                        <span class="text-[#8c7a6b]">✔️</span>
+                        <span class="editable-text" data-editable="text">피부 저자극 테스트 완료 (독일 더마 엑설런트 둥급)</span>
+                    </li>
+                    <li class="flex items-center gap-4">
+                        <span class="text-[#8c7a6b]">✔️</span>
+                        <span class="editable-text" data-editable="text">24시간 보습 지속력 임상 입증</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Review Section -->
+    <section class="py-32 px-6 bg-[#f0eee9]">
+        <div class="max-w-5xl mx-auto text-center">
+            <h2 class="text-3xl font-serif text-[#4a3f35] mb-16 editable-text" data-editable="text">"수십 개의 앰플을 거쳐, 마침내
+                정착했습니다."</h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-10 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                    <div class="text-[#8c7a6b] mb-4">★★★★★</div>
+                    <p class="text-gray-600 font-light mb-6 italic editable-text" data-editable="text">향도 은은하고 무엇보다 속건조가
+                        확실히 잡혔어요. 화장이 밀리지 않아 아침 메이크업 전에 필수로 바릅니다.</p>
+                    <p class="font-bold text-sm text-[#4a3f35] uppercase editable-text" data-editable="text">- Jihye Bae
+                    </p>
+                </div>
+                <div class="bg-white p-10 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                    <div class="text-[#8c7a6b] mb-4">★★★★★</div>
+                    <p class="text-gray-600 font-light mb-6 italic editable-text" data-editable="text">민감성이라 아무거나 못 쓰는데
+                        이 제품은 트러블 하나 없이 편안해요. 붉은기도 많이 가라앉았습니다.</p>
+                    <p class="font-bold text-sm text-[#4a3f35] uppercase editable-text" data-editable="text">- EunA Kim
+                    </p>
+                </div>
+                <div class="bg-white p-10 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                    <div class="text-[#8c7a6b] mb-4">★★★★★</div>
+                    <p class="text-gray-600 font-light mb-6 italic editable-text" data-editable="text">3병째 재구매입니다. 주변에서
+                        피부 좋아졌다는 소리를 정말 많이 들어요. 평생 안고 갈 인생템.</p>
+                    <p class="font-bold text-sm text-[#4a3f35] uppercase editable-text" data-editable="text">- SY Jung
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order CTA -->
+    <section id="buy" class="py-32 px-6">
+        <div class="max-w-4xl mx-auto bg-[#4a3f35] text-white p-12 md:p-20 text-center relative overflow-hidden">
+            <div class="absolute -right-20 -top-20 opacity-10 font-serif text-[200px] leading-none">A</div>
+            <h2 class="text-4xl font-serif mb-6 relative z-10 editable-text" data-editable="text">오직 이번 주까지만 이 가격.</h2>
+            <p class="text-gray-300 font-light mb-12 relative z-10 text-lg editable-text" data-editable="text">한정 수량 완판
+                시 사전 예고 없이 종료될 수 있습니다. 망설이지 마세요.</p>
+            <a href="#"
+                class="relative z-10 inline-block bg-white text-[#4a3f35] px-12 py-5 uppercase text-sm font-bold tracking-[0.2em] hover:bg-gray-100 transition-colors editable-text"
+                data-editable="text">공식 몰에서 바로 구매하기</a>
+        </div>
+    </section>
+
+    <footer class="text-center py-10 px-6 border-t border-gray-200 text-gray-400 text-sm font-light">
+        <p class="editable-text" data-editable="text">AURA BEAUTY SEOUL | 사업자번호 123-45-67890</p>
+        <p class="mt-2 editable-text" data-editable="text">고객센터 1588-0000 (평일 10:00 - 17:00)</p>
+    </footer>
+
+</body>
+
+</html>
