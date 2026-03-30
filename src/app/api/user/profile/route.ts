@@ -12,7 +12,7 @@ export async function GET() {
 
     const { data: user, error } = await supabaseAdmin
         .from('users')
-        .select('company_name, representative, contact, company_email, address, free_generation_used, beta_project_created, github_access_token')
+        .select('company_name, representative, contact, company_email, address, free_generation_used, beta_project_created, is_beta_approved, github_access_token')
         .eq('id', userId)
         .single();
 

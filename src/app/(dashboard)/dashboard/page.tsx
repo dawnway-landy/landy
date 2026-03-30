@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import { Hand, Gift, FolderOpen, Sparkles } from 'lucide-react';
+import { AlertCircle, FolderOpen, Gift, Hand, Sparkles } from 'lucide-react';
 
 import CampaignCard from '@/components/campaign/CampaignCard';
-import { MVP_BETA_FREE_MODE } from '@/lib/mvp';
+import { BETA_APPROVAL_REQUIRED_MESSAGE, MVP_BETA_FREE_MODE } from '@/lib/mvp';
 import { getSessionUserId } from '@/lib/session';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 
@@ -31,8 +31,9 @@ export default async function DashboardPage() {
 
     const primaryCampaign = campaigns[0];
     const hasCampaign = campaigns.length > 0;
-    const primaryActionHref = hasCampaign ? `/campaign/${primaryCampaign.id}/preview` : '/campaign/new';
-    const primaryActionLabel = hasCampaign ? '기존 프로젝트 이어서 작업하기' : '+ 새 랜딩페이지 만들기';
+    const canCreateCampaign = user.is_beta_approved === true;
+    const primaryActionHref = hasCampaign ? `/campaign/${primaryCampaign.id}/preview` : (canCreateCampaign ? '/campaign/new' : '/dashboard');
+    const primaryActionLabel = hasCampaign ? '기존 프로젝트 이어서 작업하기' : canCreateCampaign ? '+ 새 랜딩페이지 만들기' : '베타 승인 대기 중';
     const freeGenerationAvailable = MVP_BETA_FREE_MODE || !user.free_generation_used;
 
     return (
@@ -45,10 +46,25 @@ export default async function DashboardPage() {
                 <p className="mt-2 text-gray-600">이번 주 베타 테스트를 위한 프로젝트 현황을 확인하고 바로 이어서 작업해 보세요.</p>
             </div>
 
+            {!canCreateCampaign && !hasCampaign && (
+                <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+                    <div className="flex items-start gap-2">
+                        <AlertCircle size={18} className="mt-0.5 shrink-0" />
+                        <div>
+                            <p className="font-semibold">베타 승인 대기 중입니다.</p>
+                            <p className="mt-1">{BETA_APPROVAL_REQUIRED_MESSAGE}</p>
+                        </div>
+                    </div>
+                </div>
+            )}
+
             <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
                 <Link
                     href={primaryActionHref}
-                    className="inline-flex items-center gap-2 rounded-lg bg-gray-900 px-6 py-3 text-white shadow-sm transition-colors hover:bg-gray-800"
+                    className={`inline-flex items-center gap-2 rounded-lg px-6 py-3 text-white shadow-sm transition-colors ${
+                        canCreateCampaign || hasCampaign ? 'bg-gray-900 hover:bg-gray-800' : 'cursor-default bg-gray-400'
+                    }`}
+                    aria-disabled={!canCreateCampaign && !hasCampaign}
                 >
                     <span>{primaryActionLabel}</span>
                 </Link>
@@ -86,9 +102,13 @@ export default async function DashboardPage() {
                         </div>
                         <h3 className="mb-2 text-lg font-medium text-gray-900">아직 만든 랜딩페이지가 없어요</h3>
                         <p className="mb-6 text-gray-500">첫 프로젝트를 만들면 이후에는 그 프로젝트를 계속 수정하고 배포할 수 있습니다.</p>
-                        <Link href="/campaign/new" className="font-medium text-blue-600 hover:underline">
-                            지금 만들기 &rarr;
-                        </Link>
+                        {canCreateCampaign ? (
+                            <Link href="/campaign/new" className="font-medium text-blue-600 hover:underline">
+                                지금 만들기 &rarr;
+                            </Link>
+                        ) : (
+                            <p className="font-medium text-amber-700">관리자 승인 후 프로젝트 생성을 시작할 수 있습니다.</p>
+                        )}
                     </div>
                 ) : (
                     <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">

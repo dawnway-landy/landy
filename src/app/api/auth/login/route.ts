@@ -9,9 +9,13 @@ import {
 import { CURRENT_POLICY_VERSION } from '@/lib/policy-version';
 import { rejectInvalidOrigin } from '@/lib/request-security';
 
+function resolveAppUrl(request: NextRequest): string {
+    return request.nextUrl.origin;
+}
+
 function buildGithubAuthUrl(request: NextRequest, state: string): string {
     const clientId = process.env.GITHUB_APP_CLIENT_ID || process.env.GITHUB_CLIENT_ID;
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || request.nextUrl.origin;
+    const appUrl = resolveAppUrl(request);
 
     if (!clientId) {
         throw new Error('GitHub Client ID not found');
@@ -32,7 +36,7 @@ function shouldUseSecureCookie(request: NextRequest): boolean {
 }
 
 export async function GET(request: NextRequest) {
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || request.nextUrl.origin;
+    const appUrl = resolveAppUrl(request);
     return NextResponse.redirect(`${appUrl}/login?error=consent_required`, { status: 302 });
 }
 
@@ -42,7 +46,7 @@ export async function POST(request: NextRequest) {
         return invalidOriginResponse;
     }
 
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || request.nextUrl.origin;
+    const appUrl = resolveAppUrl(request);
 
     try {
         const formData = await request.formData();

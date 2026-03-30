@@ -15,7 +15,7 @@ async function getCampaignCreationState(userId: string) {
             .limit(1),
         supabaseAdmin
             .from('users')
-            .select('beta_project_created')
+            .select('beta_project_created, is_beta_approved')
             .eq('id', userId)
             .single(),
     ]);
@@ -23,6 +23,7 @@ async function getCampaignCreationState(userId: string) {
     return {
         existingCampaignId: campaigns?.[0]?.id ?? null,
         hasCreatedProject: user?.beta_project_created === true,
+        isBetaApproved: user?.is_beta_approved === true,
     };
 }
 
@@ -33,11 +34,14 @@ export default async function NewCampaignPage() {
         redirect('/login');
     }
 
-    const { existingCampaignId, hasCreatedProject } = await getCampaignCreationState(userId);
+    const { existingCampaignId, hasCreatedProject, isBetaApproved } = await getCampaignCreationState(userId);
     if (existingCampaignId) {
         redirect(`/campaign/${existingCampaignId}/preview`);
     }
     if (hasCreatedProject) {
+        redirect('/dashboard');
+    }
+    if (!isBetaApproved) {
         redirect('/dashboard');
     }
 

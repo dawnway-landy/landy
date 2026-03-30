@@ -1,15 +1,10 @@
 ﻿import Anthropic from '@anthropic-ai/sdk';
-import OpenAI from 'openai';
 import { resolveThemePalette } from '@/lib/theme';
 
 export const anthropic = new Anthropic({
    apiKey: process.env.ANTHROPIC_API_KEY,
 });
 
-export const openai = new OpenAI({
-   apiKey: process.env.OPENAI_API_KEY,
-   timeout: 3 * 60 * 1000, // 5 minutes 
-});
 
 export const LANDING_SYSTEM_PROMPT = `You are an expert premium landing page developer aiming for a 20%+ conversion rate and Awwwards-winning aesthetics.
 Output ONLY ONE complete, functioning HTML file. No explanations, no markdown, no codeblocks. Start from <!DOCTYPE html> and end with </html>. The result must be tailored for Google SEO and written in the language corresponding to the provided user's locale.

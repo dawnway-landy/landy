@@ -8,6 +8,9 @@ export interface User {
     installation_id: number | null;
     free_generation_used: boolean;
     beta_project_created: boolean;
+    is_banned: boolean;
+    is_beta_approved: boolean;
+    beta_approved_at: string | null;
     terms_agreed_at: string | null;
     privacy_agreed_at: string | null;
     policy_version: string | null;

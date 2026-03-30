@@ -29,6 +29,9 @@ export function processHtmlForDeploy(html: string): ProcessedHtmlResult {
     processedHtml = processedHtml.replace(/landy-selected/g, '');
     processedHtml = processedHtml.replace(/landy-highlight/g, '');
     processedHtml = processedHtml.replace(/landy-hover/g, '');
+    processedHtml = processedHtml.replace(/<([a-z0-9]+)([^>]*)>\s*Preview Mode\s*<\/\1>/gi, '');
+    processedHtml = processedHtml.replace(/<([a-z0-9]+)([^>]*)>\s*PREVIEW MODE\s*<\/\1>/gi, '');
+    processedHtml = processedHtml.replace(/<([a-z0-9]+)([^>]*)>\s*프리뷰 모드\s*<\/\1>/gi, '');
 
     // 4. 이미지 경로 처리 및 추출
     // <img src="/img/..." ...>

@@ -12,11 +12,15 @@ function shouldUseSecureCookie(request: NextRequest): boolean {
     return request.nextUrl.protocol === 'https:';
 }
 
+function resolveAppUrl(request: NextRequest): string {
+    return request.nextUrl.origin;
+}
+
 export async function GET(request: NextRequest) {
     const searchParams = request.nextUrl.searchParams;
     const code = searchParams.get('code');
     const state = searchParams.get('state');
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || request.nextUrl.origin;
+    const appUrl = resolveAppUrl(request);
     const githubClientId = process.env.GITHUB_APP_CLIENT_ID || process.env.GITHUB_CLIENT_ID;
     const githubClientSecret = process.env.GITHUB_APP_CLIENT_SECRET || process.env.GITHUB_CLIENT_SECRET;
 

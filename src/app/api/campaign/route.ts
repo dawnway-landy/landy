@@ -3,7 +3,7 @@ import slugify from 'slugify';
 import { v4 as uuidv4 } from 'uuid';
 
 import { resolveMarketingAttribution, trackMarketingEvent } from '@/lib/marketing';
-import { canCreateProject, ONE_PROJECT_BETA_MESSAGE } from '@/lib/mvp';
+import { BETA_APPROVAL_REQUIRED_MESSAGE, canCreateProject, ONE_PROJECT_BETA_MESSAGE } from '@/lib/mvp';
 import { rejectInvalidOrigin } from '@/lib/request-security';
 import { getSessionUserId } from '@/lib/session';
 import { supabaseAdmin } from '@/lib/supabase/admin';
@@ -87,13 +87,20 @@ export async function POST(request: NextRequest) {
                 .limit(1),
             supabaseAdmin
                 .from('users')
-                .select('beta_project_created')
+                .select('beta_project_created, is_beta_approved')
                 .eq('id', userId)
                 .single(),
         ]);
 
         if (existingCampaignError) throw existingCampaignError;
         if (userRowError) throw userRowError;
+
+        if (userRow?.is_beta_approved !== true) {
+            return NextResponse.json(
+                { error: BETA_APPROVAL_REQUIRED_MESSAGE },
+                { status: 403 },
+            );
+        }
 
         if (!canCreateProject(userRow?.beta_project_created === true)) {
             return NextResponse.json(
