@@ -8,7 +8,7 @@ import { getSessionUserId } from '@/lib/session';
 import { enforceAccessibleThemeUsage, injectThemeVariables, replaceThemePaletteLiterals, resolveThemePalette } from '@/lib/theme';
 import { canGenerateCampaign, canRegenerateProject, MVP_BETA_FREE_MODE, REGENERATE_LIMIT_MESSAGE } from '@/lib/mvp';
 
-export const maxDuration = 60;
+export const maxDuration = 600;
 
 interface AnthropicStreamEvent {
     type: string;
